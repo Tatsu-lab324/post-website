@@ -1,0 +1,9 @@
+.footer{
+    background-color: var(--dark);
+    color: white;
+}
+
+.footer-title{
+    font-size: 60px;
+    font-weight: 900;
+}

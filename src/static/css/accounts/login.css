@@ -1,0 +1,86 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.login-section {
+    min-height: 100vh;
+    background: linear-gradient(to right, rgb(255, 86, 2), rgb(93, 2, 250));
+    overflow: hidden;
+    font-weight: 700;
+}
+
+.login-box {
+    background-color: transparent;
+    width: 400px;
+    height: 450px;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    margin-top: 50px;
+    backdrop-filter: blur(25px);
+}
+
+.login-box h3 {
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+.login-box button {
+    width: 80%;
+    height: 40px;
+    border-radius: 20px;
+    background-color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.login-box a {
+    width: 80%;
+    height: 40px;
+    border-radius: 20px;
+}
+
+
+.input-box {
+    min-height: 70px;
+    position: relative;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+.input-box input{
+    width: 90%;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    border-bottom: 2px solid white;
+    color: white;
+    font-size: 18px;
+    padding-bottom: 1rem;
+}
+
+.input-box input:focus~.input-label,
+.input-box input:valid~.input-label {
+    top: -10%;
+}
+
+.input-label {
+    position: absolute;
+    top: 50%;
+    left: 5%; 
+    transform: translateY(-50%);  
+    pointer-events: none;
+    color: white;
+    transition: 0.5s ease;
+}
+
+.remember {
+    color: white;
+    margin-top: 4px;
+}
+
+.remember input {
+    margin-left: 8px;
+}

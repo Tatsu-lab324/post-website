@@ -1,0 +1,10 @@
+.post-create-box {
+    background-color: var(--secondary);
+    box-shadow: 10px 15px 10px rgba(0, 0, 0, 0.491);
+    min-height: 50%;
+    border-radius: 20px;   
+}
+
+.post-create-box h1 {
+    font-weight: 900;
+}

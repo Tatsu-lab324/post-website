@@ -1,0 +1,86 @@
+{% extends "base/base.html" %}
+
+{% block title %}ホーム/Post{% endblock title %}
+
+{% block extra_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static "css/post/post-list.css" %}">
+{% endblock extra_css %}
+
+{% block content %}
+<div class="post-list bg-light">
+  <div class="container min-vh-100">
+    <div class="row my-5">
+      <div class="col text-center">
+        <h1>投稿一覧</h1>
+      </div>
+    </div>
+    <div class="row justify-content-end">
+      <div class="col-2 d-flex justify-content-end">
+        <a href={% url "post-create" %} class="btn btn-outline-dark my-3">投稿作成</a>
+      </div>
+      <div class="col-2"></div>
+    </div>
+    {% for object in object_list %}
+      <div class="row justify-content-center box-row">
+        <div class="col-10 post-box my-2">
+          <div class="card">
+            <div class="card-header">
+              ユーザー
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">{{object.title}}</h5>
+              <p class="card-text">{{object.content}}</p>
+              <div class="d-flex justify-content-end">
+                <a href={% url "post-update" pk=object.pk %} class="btn btn-outline-secondary me-2">編集</a>
+                <button type="button" class="btn btn-outline-danger me-3" data-bs-toggle="modal" data-bs-target="#exampleModal-{{object.pk}}">
+                  削除
+                </button>
+                {% include "post/post-delete.html" %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    <div class="row justify-content-center my-5">
+      <div class="col d-flex justify-content-center">
+        {% if is_paginated %}
+          <nav aria-label="...">
+            <ul class="pagination">
+              {% comment %} 前ページ {% endcomment %}
+              {% if page_obj.has_previous %}
+                <li class="page-item">
+                  <a class="page-link" href="?page={{page_pbj.previous_page_number}}">前へ</a>
+                </li>
+              {% else %}
+                <li class="page-item disabled">
+                  <a class="page-link">前へ</a>
+                </li>
+              {% endif %}
+              {% comment %} 数字リスト {% endcomment %}
+              {% for page_num in page_obj.paginator.page_range %}
+                {% if page_num == page_obj.number %}
+                  <li class="page-item active"><a class="page-link" href="?page={{page_num}}">{{page_num}}</a></li>
+                {% else %}
+                  <li class="page-item"><a class="page-link" href="?page={{page_num}}">{{page_num}}</a></li>
+                {% endif %}
+              {% endfor %}
+              {% comment %} 次ページ {% endcomment %}
+              {% if page_obj.has_next %}
+                <li class="page-item">
+                  <a class="page-link" href="?page={{page_obj.next_page_number}}">次へ</a>
+                </li>
+              {% else %}
+                <li class="page-item disabled">
+                  <a class="page-link">次へ</a>
+                </li>
+              {% endif %}
+            </ul>
+          </nav>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,34 @@
+{% extends "base/base.html" %}
+{% block title %}メール送信完了{% endblock title %}
+{% block extra_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static "css/accounts/mail-send.css" %}">
+{% endblock extra_css %}
+
+{% block content %}
+<div class="mail-send">
+    <div class="container ">
+        <div class="row justify-content-center vh-100 align-items-center">
+            <div class="col-6 send-box text-white">
+                <div class="row box-title justify-content-center my-5">
+                    <div class="col-10 text-center">
+                        <h1>メール送信完了</h1>
+                    </div>
+                </div>
+                <div class="row box-content justify-content-center my-5">
+                    <div class="col-10">
+                        <p>確認のメールを送信しました。</p>
+                        <p>メールに記載されたリンクをクリックして、ユーザー登録を完了させてください。</p>
+                        <p>確認メールが届かないときは迷惑メールフォルダをご確認ください。</p>
+                    </div>
+                </div>
+                <div class="row box-content justify-content-center my-5">
+                    <div class="col-10">
+                        <button type="button" class="btn btn-secondary w-100">閉じる</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

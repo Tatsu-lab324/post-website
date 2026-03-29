@@ -1,0 +1,56 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.logout{
+    background: linear-gradient(to right, rgb(255, 200, 0), rgb(0, 162, 255));
+    min-height: 75vh;
+    overflow: hidden;
+}
+
+.logout-box {
+    width: 400px;
+    height: 350px;
+    border: 2px solid rgba(255, 255, 255, 0.393);
+    border-radius: 20px;
+    background-color: transparent;
+    backdrop-filter: blur(15px);
+    margin-top: 50px;
+    position: relative;
+}
+
+.logout-box h1 {
+    font-weight: 900;
+    color: white;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn {
+    width: 80%;
+    border-radius: 20px;
+    position: absolute;
+    bottom: 50px;
+}
+
+.form-box {
+    height: auto;
+}
+
+.logout-button {
+    width: 80%;
+    color: white;
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.242);
+    border-radius: 20px;
+    height: 36px;
+    position: absolute;
+    bottom: 110px;
+}
+
+.logout-button:hover {
+    background-color: white;
+    color: black;
+}

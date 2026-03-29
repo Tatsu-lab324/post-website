@@ -1,0 +1,23 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.mail-send {
+    background: linear-gradient(to right, rgb(0, 0, 0), rgb(33, 255, 3));
+}
+
+.send-box{
+    border-radius: 20px;
+    border: 2px solid white;
+    min-height: 50%;
+}
+
+.box-title {
+    font-weight: 900;
+}
+
+.box-content {
+    margin: 30px 0;
+}

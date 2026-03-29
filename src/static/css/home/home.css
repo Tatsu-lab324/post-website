@@ -1,0 +1,20 @@
+.home{
+    background-image: url("../../image/bgi_home_2.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    color: white;
+}
+
+.home h1{
+    font-size: 60px;
+    font-weight: 900;
+}
+
+.home h5{
+    color: var(--secondary);
+}
+
+
+

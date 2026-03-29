@@ -1,0 +1,71 @@
+{% extends "base/base.html" %}
+{% load i18n %}
+{% block title %}アカウント登録{% endblock title %}
+{% block extra_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static "css/accounts/signup.css" %}">
+{% endblock extra_css %}
+{% block content %}
+<div class="signup vh-100">
+    <div class="signup-box {% if form.errors %}error-visible{% endif %}">
+        <form action="" method="post">
+            {% csrf_token %}
+            <h2>アカウント登録</h2>
+            {% comment %} 各フィールドのレンダリング {% endcomment %}
+            {% for field in form %}
+                {% comment %} ハニーポッド以外をレンダリング {% endcomment %}
+                {% if field.name != "phone_num" %}
+                    <div class="input-box">
+                        {% if field.name == "email" %}
+                            <span class="icon">
+                                <i class="bx bx-user-circle"></i>
+                            </span>
+                        {% elif field.name == "password1" or field.name == "password2" %}
+                            <span class="icon">
+                                <i class="bx bx-lock"></i>
+                            </span>
+                        {% endif %}
+                        {{field}}
+                        {{field.label_tag}}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            {% comment %} フィールドバリデーションでエラーになったとき {% endcomment %}
+            {% if form.errors %}
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <div class="error">
+                            {{error}}
+                        </div>
+                    {% endfor %}    
+                {% endfor %}
+            {% endif %}
+
+            {% comment %} フォーム全体のバリデーションでエラーになったとき {% endcomment %}
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    <ul>
+                        {% for error in form.non_field_errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+            <button type="submit" class="btn btn-outline-secondary">登録</button>
+        </form>
+    </div>
+</div>
+
+
+{% comment %} 
+{% if PASSKEY_SIGNUP_ENABLED %}
+    {% element hr %}
+    {% endelement %}
+    {% element button href=signup_by_passkey_url tags="prominent,signup,outline,primary" %}
+        {% trans "Sign up using a passkey" %}
+    {% endelement %}
+{% endif %}
+{% if SOCIALACCOUNT_ENABLED %}
+    {% include "socialaccount/snippets/login.html" with page_layout="entrance" %}
+{% endif %} {% endcomment %}
+{% endblock content %}

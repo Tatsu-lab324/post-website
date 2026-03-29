@@ -1,0 +1,45 @@
+{% extends "base/base.html" %}
+{% block title %}ログインページ{% endblock title %}
+{% block extra_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static "css/accounts/login.css" %}">
+{% endblock extra_css %}
+{% block content %}
+    <div class="login-section">
+        <div class="container login-box">
+            <div class="row">
+                <h3>ログイン</h3>
+            </div>
+            <form action="" method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                {% if field.name != "remember" %}
+                <div class="row input-box align-items-center justify-content-center">
+                    {{field}}
+                    <div class="input-label">
+                        {{field.label}}
+                    </div>
+                </div>
+                {% else %}
+                <div class="d-flex justify-content-end remember">
+                    <label for="remember-checkbox">
+                        {{field.label}}
+                    </label>
+                    {{field}}
+                </div>
+                {% endif %}
+                {% endfor %}
+                <div class="row justify-content-center mt-5">
+                    <button type="submit">ログイン</button>
+                    <a href={% url "account_signup" %} class="mt-3 btn btn-secondary">アカウント作成</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock content %}
+{% comment %} {% block extra_body %}
+    {{ block.super }}
+    {% if PASSKEY_LOGIN_ENABLED %}
+        {% include "mfa/webauthn/snippets/login_script.html" with button_id="passkey_login" %}
+    {% endif %}
+{% endblock %} {% endcomment %}

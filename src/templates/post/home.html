@@ -1,0 +1,25 @@
+{% extends "base/base.html" %}
+{% block title %}投稿アプリ{% endblock title %}
+{% block content %}
+<div class="home">
+  <div class="container">
+    <div class="row vh-100 text-center align-items-center">
+      <div>
+        <h1>投稿アプリへようこそ！</h1>
+        <h5 class="mt-4">最近あった出来事を投稿してみましょう</h5>
+        {% if user.is_authenticated %}
+          <div class="mt-5">
+            <a href={% url "post-list" %} class="btn btn-primary me-2">投稿一覧へ</a>
+            <a href={% url "account_signup" %} class="btn btn-outline-secondary">アカウント登録</a>
+          </div>
+        {% else %}
+          <div class="mt-5">
+            <a href={% url "account_login" %} class="btn btn-primary me-2">ログイン</a>
+            <a href={% url "account_signup" %} class="btn btn-outline-secondary">アカウント登録</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

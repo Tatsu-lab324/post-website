@@ -1,0 +1,45 @@
+{% extends "base/base.html" %}
+{% block title %}投稿編集{% endblock title %}
+{% block extra_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static "css/post/post-create.css" %}">
+{% endblock extra_css %}
+
+{% block content %}
+<div class="post-create">
+  <div class="container">
+    <div class="row vh-100 justify-content-center">
+      <div class="col-6 my-5 post-create-box">
+        {% comment %} タイトル {% endcomment %}
+        <div class="row my-3">
+          <div class="col text-center">
+            <h1>投稿編集</h1>
+          </div>
+        </div>
+        {% comment %} 入力フォーム {% endcomment %}
+        <form action="" method="post">
+          {% csrf_token %}
+          <div class="row justify-content-center">
+            <div class="col-10 mt-2">
+              {% for field in form %}
+                {{field.label}}
+                {{field}}
+                {{field.error}}
+              {% endfor %}
+            </div>
+          </div>
+          {% comment %} 送信ボタン {% endcomment %}
+          <div class="row justify-content-center my-4">
+            <div class="col-5">
+              <button type="submit" class="btn btn-primary w-100">送信</button>
+            </div>
+            <div class="col-5">
+              <a href={% url "post-list" %} class="btn btn-dark w-100">戻る</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

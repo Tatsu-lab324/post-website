@@ -1,0 +1,50 @@
+{% extends "base/base.html" %}
+{% load account %}
+{% load allauth %}
+{% block title %}確認メール送信{% endblock title %}
+{% block extra_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static "css/accounts/email-confirm.css" %}">
+{% endblock extra_css %}
+{% block content %}
+<div class="email-confirm">
+    {% if confirmation %}
+        {% if can_confirm %}
+            <div class="container">
+                <div class="row justify-content-center align-items-center vh-100">
+                    <div class="col-6 confirm-box text-white">
+                        <form action={% url "account_confirm_email" confirmation.key %} method="post">
+                            {% csrf_token %}
+                            {% comment %} ボックスタイトル {% endcomment %}
+                            <div class="row box-title my-5 justify-content-center">
+                                <div class="col-10 text-center">
+                                    <h1>メールアドレス確認</h1>
+                                </div>
+                            </div>
+                            <div class="row box-message my-5 justify-content-center">
+                                <div class="col-10">
+                                    <p>{{email}}さんでお間違いなければ確認ボタンを押してメールアドレスの確認をしてください。</p>
+                                    <p>メールアドレスの確認が取れない場合、ログインすることができません。</p>
+                                    <p>本人でない場合はページを閉じてください。</p>
+                                </div>
+                            </div>
+                            <div class="row confirm-button justify-content-center my-3">
+                                <div class="col-10">
+                                    <button type="submit" class="btn btn-light w-100">確認</button>
+                                </div>
+                            </div>
+                            <div class="row confirm-button justify-content-center mb-5">
+                                <div class="col-10">
+                                    <button type="button" class="btn btn-secondary w-100">私のメールアドレスではありません。</button>
+                                </div>
+                            </div>
+                        </form> 
+                    </div>
+                </div>
+            </div>
+        {% else %}
+        {% endif %}
+    {% else %}
+    {% endif %}
+</div>
+{% endblock %}

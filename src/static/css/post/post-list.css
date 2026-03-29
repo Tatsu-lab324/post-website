@@ -1,0 +1,22 @@
+.post-box {
+    min-height: 100%;
+    color: rgb(37, 168, 168);
+}
+
+
+.post-list h1 {
+    font-size: 50px;
+    font-weight: 900;
+}
+
+.pagination {
+  --bs-pagination-color: var(--dark);        /* 通常色 */
+  --bs-pagination-hover-color: white;   /* ホバー色 */
+  --bs-pagination-focus-color: white;   /* フォーカス色 */
+  --bs-pagination-active-color: #fff;     /* アクティブ文字色 */
+  --bs-pagination-active-bg: var(--dark);     /* アクティブ背景色 */
+  --bs-pagination-active-border-color: white;
+  --bs-pagination-disabled-color: #6c757d; /* 無効色 */
+  --bs-pagination-disabled-bg: #fff;
+  --bs-pagination-hover-bg: var(--dark);
+}
